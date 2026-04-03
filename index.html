@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toldbod Bodega | Probably The Oldest Restaurant In Town</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Manrope:wght@200;300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-base: #060907;
+            --bg-surface: #0B130E;
+            --primary-green: #112619;
+            --accent-gold: #C8A97E;
+            --accent-gold-glow: rgba(200, 169, 126, 0.15);
+            --text-main: #F4F0EA;
+            --text-muted: #A3A6A4;
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(255, 255, 255, 0.05);
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Manrope', sans-serif;
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; background-color: var(--bg-base); }
+        body { font-family: var(--font-body); color: var(--text-main); background: radial-gradient(circle at 80% -20%, #152b1d 0%, var(--bg-base) 60%); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+        h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 400; line-height: 1.1; }
+        .text-italic { font-style: italic; color: var(--accent-gold); }
+        .eyebrow { font-family: var(--font-body); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.3em; color: var(--accent-gold); margin-bottom: 1.5rem; display: block; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 5vw; }
+        .glass-panel { background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 2px; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 18px 36px; font-family: var(--font-body); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-main); text-decoration: none; position: relative; overflow: hidden; transition: all 0.6s var(--ease-out-expo); border-radius: 1px; cursor: pointer; z-index: 1; }
+        .btn::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--accent-gold); z-index: -1; transform: scaleY(0); transform-origin: bottom; transition: transform 0.6s var(--ease-out-expo); }
+        .btn-primary { border: 1px solid var(--accent-gold); background: rgba(200, 169, 126, 0.05); }
+        .btn-primary:hover { color: var(--bg-base); border-color: transparent; }
+        .btn-primary:hover::before { transform: scaleY(1); }
+        .btn-ghost { border: 1px solid var(--glass-border); background: transparent; }
+        .btn-ghost:hover { border-color: var(--text-main); background: rgba(255,255,255,0.05); }
+
+        header { position: fixed; top: 0; left: 0; width: 100%; padding: 2rem 0; z-index: 100; transition: all 0.5s ease; border-bottom: 1px solid transparent; }
+        header.scrolled { padding: 1rem 0; background: rgba(6, 9, 7, 0.95); backdrop-filter: blur(15px); border-bottom: 1px solid var(--glass-border); }
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-heading); font-size: 1.8rem; letter-spacing: 0.05em; color: var(--text-main); text-decoration: none; }
+        .nav-links { display: flex; gap: 3rem; align-items: center; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.3s ease; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-gold); }
+        .nav-links .btn-book { padding: 10px 24px; border: 1px solid var(--accent-gold); color: var(--accent-gold); border-radius: 50px; }
+        .nav-links .btn-book:hover { background: var(--accent-gold); color: var(--bg-base); }
+
+        /* Burger Menu Styles */
+        .burger { display: none; cursor: pointer; z-index: 101; }
+        .burger div { width: 25px; height: 2px; background-color: var(--text-main); margin: 5px; transition: all 0.3s ease; }
+        .burger.toggle .line1 { transform: rotate(-45deg) translate(-5px, 5px); }
+        .burger.toggle .line2 { opacity: 0; }
+        .burger.toggle .line3 { transform: rotate(45deg) translate(-5px, -5px); }
+
+        .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding-top: 100px; overflow: hidden; }
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 120%; background: linear-gradient(to right, var(--bg-base) 20%, rgba(6,9,7,0.3) 100%), url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover; background-attachment: fixed; z-index: -2; opacity: 0.5; filter: grayscale(40%) contrast(1.2); }
+        .hero-glow { position: absolute; width: 60vw; height: 60vw; background: radial-gradient(circle, var(--accent-gold-glow) 0%, transparent 70%); top: 50%; left: -10%; transform: translateY(-50%); z-index: -1; pointer-events: none; }
+        .hero-content { max-width: 900px; position: relative; z-index: 10; }
+        .hero h1 { font-size: clamp(3.5rem, 8vw, 6.5rem); margin-bottom: 1rem; line-height: 0.95; letter-spacing: -0.02em; }
+        .hero p { font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--text-muted); max-width: 600px; margin-bottom: 3rem; line-height: 1.6; font-weight: 300; }
+        .hero-actions { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+
+        .about { padding: 150px 0; background: var(--bg-surface); position: relative; border-bottom: 1px solid var(--glass-border); }
+        .about-grid { display: grid; grid-template-columns: 5fr 6fr; gap: 100px; align-items: center; }
+        .about-image { position: relative; height: 700px; border-radius: 2px; overflow: hidden; }
+        .about-image img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(20%) brightness(0.8); }
+        .about-image::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 100px rgba(11, 19, 14, 0.8); }
+        .about-content h2 { font-size: clamp(2.5rem, 4vw, 4rem); margin-bottom: 40px; }
+        .about-content p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 25px; line-height: 1.8; font-weight: 300; }
+        .poem-quote { padding-left: 20px; border-left: 2px solid var(--accent-gold); font-family: var(--font-heading); font-size: 1.5rem; font-style: italic; color: var(--accent-gold); margin: 40px 0; }
+
+        .legacy-stats { display: flex; gap: 40px; margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--glass-border); }
+        .stat h4 { font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 5px; }
+        .stat p { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-main); margin: 0; }
+
+        .menu-section { padding: 150px 0; background: var(--bg-base); position: relative; }
+        .menu-container { max-width: 900px; margin: 0 auto; }
+        .menu-header { text-align: center; margin-bottom: 80px; }
+        .menu-header h2 { font-size: clamp(3rem, 5vw, 4.5rem); margin-bottom: 20px; }
+        .menu-category { margin-bottom: 80px; }
+        .menu-category-title { font-family: var(--font-heading); font-size: 2.5rem; color: var(--accent-gold); border-bottom: 1px solid var(--glass-border); padding-bottom: 15px; margin-bottom: 40px; text-align: center; }
+        .menu-item { margin-bottom: 30px; }
+        .menu-item-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 8px; }
+        .menu-title { font-size: 1.2rem; color: var(--text-main); font-weight: 600; letter-spacing: 0.05em; }
+        .menu-dots { flex-grow: 1; border-bottom: 1px dotted rgba(200, 169, 126, 0.4); margin: 0 15px; position: relative; top: -6px; }
+        .menu-price { font-family: var(--font-heading); font-size: 1.4rem; color: var(--accent-gold); white-space: nowrap; }
+        .menu-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; font-weight: 300; max-width: 80%; }
+
+        .contact { padding: 150px 0; position: relative; background: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover; background-attachment: fixed; }
+        .contact::before { content: ''; position: absolute; inset: 0; background: rgba(6, 9, 7, 0.9); backdrop-filter: blur(10px); }
+        .contact-wrapper { position: relative; z-index: 10; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .contact-header h2 { font-size: clamp(3rem, 6vw, 5rem); margin-bottom: 20px; }
+        .contact-panel { padding: 60px; display: flex; flex-direction: column; gap: 40px; }
+        .info-group { display: flex; gap: 20px; align-items: flex-start; }
+        .info-icon { color: var(--accent-gold); font-size: 1.2rem; margin-top: 5px; }
+        .info-text h4 { font-family: var(--font-body); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 10px; }
+        .info-text p, .info-text a { font-size: 1.1rem; color: var(--text-main); text-decoration: none; line-height: 1.6; transition: color 0.3s ease; }
+        .info-text a:hover { color: var(--accent-gold); }
+        .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+
+        footer { background: var(--bg-base); padding: 80px 0 40px; text-align: center; border-top: 1px solid var(--glass-border); }
+        .footer-logo { font-family: var(--font-heading); font-size: 2.5rem; color: var(--text-main); margin-bottom: 20px; display: inline-block; text-decoration: none; }
+        .footer-details { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 40px; letter-spacing: 0.05em; }
+        .footer-bottom { font-size: 0.8rem; color: rgba(163, 166, 164, 0.5); padding-top: 40px; border-top: 1px solid var(--glass-border); }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s var(--ease-out-expo); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 1024px) {
+            .about-grid { grid-template-columns: 1fr; gap: 50px; }
+            .about-image { height: 400px; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { position: fixed; top: 0; right: -100%; width: 70%; height: 100vh; background: rgba(6, 9, 7, 0.98); flex-direction: column; justify-content: center; gap: 2rem; transition: right 0.4s ease; box-shadow: -5px 0 15px rgba(0,0,0,0.5); z-index: 99; }
+            .nav-links.nav-active { right: 0; }
+            .nav-links a { font-size: 1.2rem; }
+            .burger { display: block; }
+            .hero-actions { flex-direction: column; width: 100%; }
+            .btn { width: 100%; }
+            .contact-panel { padding: 30px; }
+            .action-grid { grid-template-columns: 1fr; }
+            .legacy-stats { flex-direction: column; gap: 20px; }
+            .menu-item-header { flex-direction: column; align-items: flex-start; }
+            .menu-dots { display: none; }
+            .menu-price { margin-top: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo">Toldbod Bodega</a>
+            <nav class="nav-links">
+                <a href="index.html" class="active">Hjem</a>
+                <a href="historie.html">Historie</a>
+                <a href="frokost.html">Frokost</a>
+                <a href="aften.html">Aften</a>
+                <a href="book.html" class="btn-book">Book Bord</a>
+            </nav>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-glow"></div>
+        <div class="container">
+            <div class="hero-content reveal">
+                <span class="eyebrow">Anno 1787</span>
+                <h1>Probably The <br><span class="text-italic">Oldest</span> Restaurant In Town.</h1>
+                <p>Der findes intet bedre end klassisk dansk mad. Hos Toldbod Bodega sætter vi fokus på autentiske danske retter og har forkærlighed for de danske traditioner.</p>
+                <div class="hero-actions">
+                    <a href="book.html" class="btn btn-primary">Book Dit Bord</a>
+                    <a href="frokost.html" class="btn btn-ghost">Se Menuen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image reveal">
+                    <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Atmospheric Dining">
+                </div>
+                <div class="about-content reveal" style="transition-delay: 0.2s;">
+                    <span class="eyebrow">Stedets historie</span>
+                    <h2>Den Ægte <br><span class="text-italic">Vare.</span></h2>
+                    <div class="poem-quote">"Kig ind på Toldbod Bodega til hygge, det' den ægte vare.<br>Det eneste forlorne her, er en hare."</div>
+                    <p>I baren findes en bred vifte af specialøl, særudvalgt og importeret fra de bedste bryghuse. Hvis du ikke er til øl, laver vi også diverse drinks, og vi har selvfølgelig et flot udvalg af vin.</p>
+                    <p>Vi serverer mad, der smager af tradition. Fra vores berømte smørrebrød til middagens klassikere som Stegt Flæsk og Wienerschnitzel.</p>
+                    <div class="legacy-stats">
+                        <div class="stat"><h4>1787</h4><p>Anno</p></div>
+                        <div class="stat"><h4>100%</h4><p>Dansk Tradition</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <div class="container menu-container">
+            <div class="menu-header reveal">
+                <span class="eyebrow">Gastronomi</span>
+                <h2>Vores <span class="text-italic">Menu</span></h2>
+            </div>
+            <div class="menu-category reveal">
+                <h3 class="menu-category-title">Frokostmenu</h3>
+                <div class="menu-item">
+                    <div class="menu-item-text">
+                        <div class="menu-item-header">
+                            <span class="menu-title">Sommer / Sæson Special</span>
+                            <span class="menu-dots"></span>
+                            <span class="menu-price">125 kr.</span>
+                        </div>
+                        <p class="menu-desc">3 lækre snitter (smørrebrød) efter kokkens valg.</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-text">
+                        <div class="menu-item-header">
+                            <span class="menu-title">Helles Hjemmelavede Karrysild</span>
+                            <span class="menu-dots"></span>
+                            <span class="menu-price">75 kr.</span>
+                        </div>
+                        <p class="menu-desc">Klassisk og autentisk forberedt sild med hjemmelavet karrydressing.</p>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="frokost.html" class="btn btn-ghost">Se Hele Frokostmenuen</a>
+                </div>
+            </div>
+            <div class="menu-category reveal">
+                <h3 class="menu-category-title">Aftenmenu</h3>
+                <div class="menu-item">
+                    <div class="menu-item-text">
+                        <div class="menu-item-header">
+                            <span class="menu-title">Stegt Flæsk med Persillesovs</span>
+                            <span class="menu-dots"></span>
+                            <span class="menu-price">168 kr.</span>
+                        </div>
+                        <p class="menu-desc">Danmarks nationalret. Serveres alle dage (undtagen mandage).</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-text">
+                        <div class="menu-item-header">
+                            <span class="menu-title">Wienerschnitzel</span>
+                            <span class="menu-dots"></span>
+                            <span class="menu-price">258 kr.</span>
+                        </div>
+                        <p class="menu-desc">Klassisk kalveschnitzel serveret med brasede kartofler, ærter og dreng.</p>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="aften.html" class="btn btn-ghost">Se Hele Aftenmenuen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container contact-wrapper">
+            <div class="contact-header reveal">
+                <span class="eyebrow">Find Vej</span>
+                <h2>Besøg <br><span class="text-italic">Toldbod Bodega.</span></h2>
+            </div>
+            <div class="contact-panel glass-panel reveal" style="transition-delay: 0.2s;">
+                <div class="info-group"><i class="fas fa-map-marker-alt info-icon"></i><div class="info-text"><h4>Lokation</h4><p>Esplanaden 4<br>1263 København K</p></div></div>
+                <div class="info-group"><i class="far fa-clock info-icon"></i><div class="info-text"><h4>Åbningstider</h4><p><strong>Man:</strong> Lukket<br><strong>Tir - Lør:</strong> 12:00-21:30<br><strong>Søn:</strong> 12:00-17:00</p></div></div>
+                <div class="action-grid">
+                    <a href="tel:+4533129331" class="btn btn-ghost"><i class="fas fa-phone"></i> 33 12 93 31</a>
+                    <a href="book.html" class="btn btn-primary"><i class="far fa-calendar-alt"></i> Book Bord</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <a href="index.html" class="footer-logo">Toldbod Bodega</a>
+            <div class="footer-details">Esplanaden 4, 1263 København K | Tlf: 33 12 93 31 | toldbodbodega@mail.dk</div>
+            <div class="footer-bottom">© <script>document.write(new Date().getFullYear())</script> Toldbod Bodega. Probably The Oldest Restaurant In Town.<br><br><span style="opacity:0.5">Designet af Wordigital Solutions</span></div>
+        </div>
+    </footer>
+
+    <script>
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('active'); observer.unobserve(entry.target); }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.reveal').forEach(el => { observer.observe(el); });
+
+        const burger = document.querySelector('.burger');
+        const nav = document.querySelector('.nav-links');
+        burger.addEventListener('click', () => {
+            nav.classList.toggle('nav-active');
+            burger.classList.toggle('toggle');
+        });
+    </script>
+</body>
+</html>
